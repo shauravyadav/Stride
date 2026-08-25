@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-brass-light text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid #A8791A;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Ticket-stub divider: dashed line with two punched notches, used on course cards */
+  .ticket-stub {
+    position: relative;
+    border-top: 1.5px dashed #C9C4B3;
+  }
+  .ticket-stub::before,
+  .ticket-stub::after {
+    /* Matches the white card surface it always sits inside, so the notch
+       reads as a punched hole rather than a colored dot. */
+    content: "";
+    position: absolute;
+    top: -7px;
+    width: 14px;
+    height: 14px;
+    background: #FFFFFF;
+    border-radius: 50%;
+  }
+  .ticket-stub::before {
+    left: -7px;
+  }
+  .ticket-stub::after {
+    right: -7px;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-card bg-brass px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brass-dark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-card border border-line bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink-faint disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-admin {
+    @apply inline-flex items-center justify-center gap-2 rounded-card bg-teal px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-dark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .input {
+    @apply w-full rounded-card border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-brass focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink-soft;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-ink-faint;
+  }
+}
